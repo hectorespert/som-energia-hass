@@ -22,6 +22,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: SomEnergiaConfigEntry) -
     # belongs — and gives the sensors a value before they are added, so none of them
     # is ever published as unknown.
     await coordinator.async_config_entry_first_refresh()
+    # After the first refresh, so a setup that fails registers no timer to leak.
+    coordinator.async_refresh_on_every_hour()
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True

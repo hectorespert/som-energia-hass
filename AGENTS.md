@@ -70,7 +70,7 @@ custom_components/som_energia/
   __init__.py        setup/unload entry, forwards to PLATFORMS
   const.py           DOMAIN, PLATFORMS
   config_flow.py     single-step, no user input, fixed unique_id
-  coordinator.py     one snapshot a minute, shared by the four sensors
+  coordinator.py     one snapshot on every UTC hour and every minute, shared by the four sensors
   sensor.py          4 CoordinatorEntity classes, no polling of their own
   price/
     prices.py        period + price calculation (the actual domain logic)
@@ -101,10 +101,18 @@ stay in chronological order and must not overlap. The open-ended current row end
 
 `sensor.py` exposes four sensors: `price`, `price_generation_kwh`, `compensation` (all
 €/kWh) and `period` (P1/P2/P3). They do not compute anything and are not polled. A
-`SomEnergiaCoordinator` reads the clock once a minute and calls
-`prices.current_prices(utcnow())`, which returns the whole `PriceSnapshot` from **one**
-time zone conversion and **one** table scan; the sensors are `CoordinatorEntity`
-subclasses whose `native_value` picks one field out of it.
+`SomEnergiaCoordinator` reads the clock and calls `prices.current_prices(utcnow())`,
+which returns the whole `PriceSnapshot` from **one** time zone conversion and **one**
+table scan; the sensors are `CoordinatorEntity` subclasses whose `native_value` picks
+one field out of it.
+
+It refreshes at the top of every **UTC** hour, which is where every value change lands:
+Madrid is a whole number of hours off UTC, and periods, price rows and tariff holidays
+all change on a Madrid hour. Use `async_track_utc_time_change`, not
+`async_track_time_change` — the latter follows the host's time zone, whose hours are
+not Madrid's in a half-hour zone. The one-minute `UPDATE_INTERVAL` stays as a safety
+net; any refresh re-arms it, so the two never compute twice for one boundary. Before
+the hourly refresh each change was published up to 59 s late.
 
 **That single reading of the clock is the point.** With each sensor calling `utcnow()`
 for itself, an update landing on a period boundary could publish a period of P2 next to

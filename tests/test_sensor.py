@@ -311,3 +311,48 @@ async def test_a_failed_first_refresh_retries_the_entry(hass):
         entry = await _setup_entry(hass)
 
     assert entry.state is ConfigEntryState.SETUP_RETRY
+
+
+async def test_the_period_changes_on_the_hour_not_up_to_a_minute_later(hass, freezer):
+    """The one-minute interval alone published each change up to 59 s late. The
+    hourly refresh lands within a second of the boundary, before the interval is
+    due again."""
+    # 2026-01-05 is a Monday and no tariff holiday: valle ends at 08:00 in Madrid,
+    # which is 07:00 UTC in winter.
+    freezer.move_to("2026-01-05 06:59:58+00:00")
+    entry = await _setup_entry(hass)
+    assert hass.states.get("sensor.som_energia_tariff_period").state == "P3"
+
+    computations = 0
+
+    async def counting_current_prices(current_datetime):
+        nonlocal computations
+        computations += 1
+        return await current_prices(current_datetime)
+
+    with patch(
+        "custom_components.som_energia.coordinator.current_prices",
+        new=counting_current_prices,
+    ):
+        freezer.move_to("2026-01-05 07:00:01+00:00")
+        async_fire_time_changed(hass, utcnow())
+        await hass.async_block_till_done(wait_background_tasks=True)
+
+    # One computation, so it was the hourly refresh: the interval is not due yet.
+    # Any refresh also re-arms the interval from scratch, which is why a minute tick
+    # landing right after the hour does not compute a second time.
+    assert computations == 1
+    assert hass.states.get("sensor.som_energia_tariff_period").state == "P2"
+    assert float(hass.states.get("sensor.som_energia_electricity_price").state) == 0.153
+
+    # Unloading the entry cancels the hourly refresh with everything else.
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    with patch(
+        "custom_components.som_energia.coordinator.current_prices",
+        new=counting_current_prices,
+    ):
+        freezer.move_to("2026-01-05 08:00:01+00:00")
+        async_fire_time_changed(hass, utcnow())
+        await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert computations == 1
