@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers import device_registry as dr, entity_registry as er, icon
 from homeassistant.util import utcnow
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
@@ -91,6 +91,28 @@ async def test_sensor_names_are_translated_to_spanish(hass):
     state = hass.states.get("sensor.som_energia_periodo_tarifario")
     assert state
     assert state.name == "Som Energia Periodo tarifario"
+
+
+async def test_icons_come_from_icons_json(hass):
+    """Icons live in icons.json, keyed by translation_key like the names. An
+    `icon=` left in the entity description would win over the file, and it
+    shows up as an `icon` attribute on the state."""
+    entry = MockConfigEntry(domain=DOMAIN)
+    entry.add_to_hass(hass)
+
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    for entity_id in SENSORS:
+        assert "icon" not in hass.states.get(entity_id).attributes
+
+    registry = er.async_get(hass)
+    translation_keys = {
+        entry_.translation_key
+        for entry_ in er.async_entries_for_config_entry(registry, entry.entry_id)
+    }
+    icons = (await icon.async_get_icons(hass, "entity", [DOMAIN]))[DOMAIN]["sensor"]
+    assert set(icons) == translation_keys
 
 
 async def test_unique_ids_are_unchanged(hass):

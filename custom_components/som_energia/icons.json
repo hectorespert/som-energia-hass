@@ -1,0 +1,18 @@
+{
+  "entity": {
+    "sensor": {
+      "price": {
+        "default": "mdi:currency-eur"
+      },
+      "price_generation_kwh": {
+        "default": "mdi:currency-eur"
+      },
+      "compensation": {
+        "default": "mdi:currency-eur"
+      },
+      "period": {
+        "default": "mdi:clock-outline"
+      }
+    }
+  }
+}
