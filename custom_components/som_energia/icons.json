@@ -11,12 +11,7 @@
         "default": "mdi:currency-eur"
       },
       "period": {
-        "default": "mdi:clock-outline",
-        "state": {
-          "P1": "mdi:arrow-up-bold",
-          "P2": "mdi:arrow-right-bold",
-          "P3": "mdi:arrow-down-bold"
-        }
+        "default": "mdi:clock-outline"
       }
     }
   }

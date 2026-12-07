@@ -94,10 +94,9 @@ async def test_sensor_names_are_translated_to_spanish(hass):
 
 
 async def test_icons_come_from_icons_json(hass):
-    """Icons live in icons.json, keyed by translation_key, so the period sensor can
-    show a different one per period. An `icon=` left in the entity description
-    would win over the file and pin a single icon, and it would show up as an
-    `icon` attribute on the state."""
+    """Icons live in icons.json, keyed by translation_key like the names. An
+    `icon=` left in the entity description would win over the file, and it
+    shows up as an `icon` attribute on the state."""
     entry = MockConfigEntry(domain=DOMAIN)
     entry.add_to_hass(hass)
 
@@ -114,11 +113,6 @@ async def test_icons_come_from_icons_json(hass):
     }
     icons = (await icon.async_get_icons(hass, "entity", [DOMAIN]))[DOMAIN]["sensor"]
     assert set(icons) == translation_keys
-    assert icons["period"]["state"] == {
-        "P1": "mdi:arrow-up-bold",
-        "P2": "mdi:arrow-right-bold",
-        "P3": "mdi:arrow-down-bold",
-    }
 
 
 async def test_unique_ids_are_unchanged(hass):
