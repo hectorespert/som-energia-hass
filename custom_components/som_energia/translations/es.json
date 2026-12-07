@@ -1,7 +1,7 @@
 {
     "config": {
         "abort": {
-            "already_configured": "El dispositivo ya está configurado"
+            "single_instance_allowed": "Ya está configurado. Solo es posible una única configuración."
         },
         "error": {
         },
