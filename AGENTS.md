@@ -169,6 +169,10 @@ integrations, so it is fine to import undeclared, just as voluptuous was.
   commit as the change being released.
 - Adding a translatable string means editing `strings.json` **and** both
   `translations/en.json` and `translations/es.json`.
+- Entity icons live in `icons.json`, keyed by `translation_key` like the names. Don't
+  set `icon=` on an entity description: it overrides the file, so the period sensor
+  would lose its per-period `state` icons, and `test_icons_come_from_icons_json`
+  fails on it.
 - Tests import via the full path (`custom_components.som_energia...`), matching
   `known_first_party` in `setup.cfg`. `tests/conftest.py` autouses
   `enable_custom_integrations` from `pytest-homeassistant-custom-component`.

@@ -73,7 +73,6 @@ class ElectricityPriceSensor(SomEnergiaSensor):
             SensorEntityDescription(
                 key='price',
                 translation_key='price',
-                icon="mdi:currency-eur",
                 native_unit_of_measurement=f"{CURRENCY_EURO}/{UnitOfEnergy.KILO_WATT_HOUR}",
                 state_class=SensorStateClass.MEASUREMENT,
             ),
@@ -97,7 +96,6 @@ class GenerationKWHElectricityPriceSensor(SomEnergiaSensor):
             SensorEntityDescription(
                 key='price_generation_kwh',
                 translation_key='price_generation_kwh',
-                icon="mdi:currency-eur",
                 native_unit_of_measurement=f"{CURRENCY_EURO}/{UnitOfEnergy.KILO_WATT_HOUR}",
                 state_class=SensorStateClass.MEASUREMENT,
             ),
@@ -121,7 +119,6 @@ class ElectricityCompensationSensor(SomEnergiaSensor):
             SensorEntityDescription(
                 key='compensation',
                 translation_key='compensation',
-                icon="mdi:currency-eur",
                 native_unit_of_measurement=f"{CURRENCY_EURO}/{UnitOfEnergy.KILO_WATT_HOUR}",
                 state_class=SensorStateClass.MEASUREMENT,
             ),
@@ -145,7 +142,6 @@ class ElectricityPeriodSensor(SomEnergiaSensor):
             SensorEntityDescription(
                 key='period',
                 translation_key='period',
-                icon="mdi:clock-outline",
                 device_class=SensorDeviceClass.ENUM,
                 options=["P1", "P2", "P3"],
             ),
