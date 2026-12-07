@@ -1,7 +1,8 @@
 # TODO
 
-**Nothing is open.** The fifteen findings of the audit against Home Assistant 2025.11.3
-are all fixed on `master`.
+**Nothing is open in this ledger.** The fifteen findings of the audit against Home
+Assistant 2025.11.3 are all fixed on `master`; row 16 comes from the review in #92, whose
+remaining items are tracked on that issue.
 
 This file used to carry the full write-up of every finding — 580 lines that every agent
 reads at the start of every session. None of that reasoning is lost: each row below
@@ -32,6 +33,7 @@ and get struck through when fixed. Keep the closed ones down to their one line h
 | 13 | A sensor test compared a price as a string, so `0.9 > 0.11` passed | [#83] |
 | 14 | `tests/bandit.yaml` listed two checks bandit no longer has | [#84] |
 | 15 | Each sensor recomputed the values from its own `utcnow()`, so a tick on a period boundary could publish P2's period next to P1's price | [#86] |
+| 16 | CI on Python 3.13 froze at Home Assistant 2026.2.3 while looking green — item 5 again, one Python later — and `hacs.json` declared a 2025.3.0 floor nothing tested (#92, items 1 and 4) | [#93] |
 
 [#71]: https://github.com/hectorespert/som-energia-hass/pull/71
 [#73]: https://github.com/hectorespert/som-energia-hass/pull/73
@@ -47,3 +49,4 @@ and get struck through when fixed. Keep the closed ones down to their one line h
 [#84]: https://github.com/hectorespert/som-energia-hass/pull/84
 [#85]: https://github.com/hectorespert/som-energia-hass/pull/85
 [#86]: https://github.com/hectorespert/som-energia-hass/pull/86
+[#93]: https://github.com/hectorespert/som-energia-hass/pull/93
