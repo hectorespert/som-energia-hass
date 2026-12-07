@@ -1,5 +1,7 @@
 from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import translation
+import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.som_energia import DOMAIN
@@ -63,3 +65,16 @@ async def test_pre_existing_unique_id_entry_still_blocks_a_second_one(hass):
     entries = hass.config_entries.async_entries(DOMAIN)
     assert len(entries) == 1
     assert entries[0].unique_id == "som_energia_unique"
+
+
+@pytest.mark.parametrize("language", ["en", "es"])
+async def test_the_single_instance_abort_is_translated(hass, language):
+    # Home Assistant looks the abort reason up in the integration's own
+    # translations and shows the bare key when it is missing. single_config_entry
+    # aborts with single_instance_allowed, not the already_configured the files
+    # used to carry, so the reason the flow actually produces must be there.
+    translations = await translation.async_get_translations(
+        hass, language, "config", [DOMAIN]
+    )
+
+    assert f"component.{DOMAIN}.config.abort.single_instance_allowed" in translations
