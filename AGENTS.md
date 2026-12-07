@@ -5,7 +5,7 @@ Guidance for AI coding agents (Claude Code, Copilot, Codex, …) working in this
 ## Known issues
 
 [TODO.md](TODO.md) is the ledger of audit findings. **Nothing is open right now** — the
-fifteen entries are all fixed — so it is one line per finding with a link to the pull
+sixteen entries are all fixed — so it is one line per finding with a link to the pull
 request that carries the reasoning. Check it before reporting something as new, and add
 new findings there. The invariants that must not regress are in this file and in
 `.github/copilot-instructions.md`, not there.
