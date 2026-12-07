@@ -1,6 +1,7 @@
 {
   "domain": "som_energia",
   "name": "Som Energia",
+  "categories": ["energy.energy_prices"],
   "codeowners": ["@hectorespert"],
   "config_flow": true,
   "documentation": "https://github.com/hectorespert/som-energia-hass",

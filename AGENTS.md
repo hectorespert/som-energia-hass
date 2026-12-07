@@ -172,6 +172,12 @@ integrations, so it is fine to import undeclared, just as voluptuous was.
 
 ## Conventions
 
+- `manifest.json` declares `"categories": ["energy.energy_prices"]` for the Marketplace
+  catalog, and deliberately has **no `connectivity`**: the Marketplace reference says
+  integrations that only calculate their result leave it out, and every value names a
+  way of reaching a device or service, which this integration never does. Don't put
+  `energy` next to `energy.energy_prices` either; hassfest rejects a parent beside its
+  own subcategory.
 - `manifest.json` `version` is CalVer (`YYYY.M.D`). The release workflow reads the
   version from it and the BlueSky announcement posts it, so bump it in the same
   commit as the change being released.
