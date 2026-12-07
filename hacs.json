@@ -2,7 +2,7 @@
   "name": "Som Energia",
   "render_readme": true,
   "country": "ES",
-  "homeassistant": "2025.3.0",
+  "homeassistant": "2026.10.0",
   "zip_release": true,
   "filename": "som_energia.zip"
 }

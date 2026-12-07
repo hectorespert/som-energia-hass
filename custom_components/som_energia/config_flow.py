@@ -3,11 +3,11 @@ from __future__ import annotations
 from typing import Any
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
-import voluptuous as vol
+import probatio
 
 from .const import DOMAIN
 
-STEP_USER_DATA_SCHEMA = vol.Schema({})
+STEP_USER_DATA_SCHEMA = probatio.Schema({})
 
 
 class SomEnergiaConfigFlow(ConfigFlow, domain=DOMAIN):

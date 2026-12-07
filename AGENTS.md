@@ -29,13 +29,17 @@ pytest -k "holiday"                    # by name
 pytest --cov=custom_components --cov-report=term-missing
 ```
 
-CI (`.github/workflows/python.yaml`) and the devcontainer image both run Python 3.13.
-**Do not lower the CI Python version.** Home Assistant declares
-`requires-python >= 3.13` from 2025.3.0 onwards, so on a 3.12 runner pip cannot install
-any newer HA: it backtracks to `pytest-homeassistant-custom-component==0.13.205`, which
-pulls `homeassistant==2025.1.4`. CI ran that way for months and looked green while
-testing against a January release — the failure only surfaced when a symbol added in
-2025.3.0 was used. `.github/workflows/lint.yaml` is a blocking gate running flake8,
+CI (`.github/workflows/python.yaml`) and the devcontainer image both run Python 3.14,
+and CI tests against exactly one Home Assistant: the one the latest
+`pytest-homeassistant-custom-component` pins (2026.10.4 via 0.13.375). That package
+trails HA releases by a couple of months, so "latest" here means latest it ships.
+**Do not lower the CI Python version, and do not drop the `>=` floor on
+`pytest-homeassistant-custom-component` in `requirements-test.txt`.** Each HA release
+raises `requires-python`, and an unpinned install on a too-old runner does not fail — pip
+silently backtracks to the newest release that still fits. It has happened twice: on
+3.12 CI tested `homeassistant==2025.1.4` for months, on 3.13 it froze at `2026.2.3`, and
+both looked green. The floor turns that backtrack into an install error; when bumping
+Python, raise it to the newest release in the same change. `.github/workflows/lint.yaml` is a blocking gate running flake8,
 isort, bandit and mypy over `custom_components` and `tests` with the `setup.cfg`
 settings; there is still no formatter.
 
@@ -146,8 +150,17 @@ through would reach `astimezone(None)` and silently serve prices in the host's t
 
 Requiring `homeassistant.util.dt.async_get_time_zone` is what first put a floor in
 `hacs.json`, at `2024.6.0`: that helper and `aiozoneinfo` both landed in that release.
-The floor is `2025.3.0` today for an unrelated reason — item 5 of TODO.md, the CI Python
-version — so that is the version the code may assume.
+The floor is `2026.10.0` today because that is the series CI tests, and nothing older
+is tested at all; keep it on the tested series rather than on the oldest release the code
+happens to import from. That is the version the code may assume.
+
+HA 2026.10 replaced voluptuous with **`probatio`**, an API-compatible library, and
+aliases `voluptuous` to it in `sys.modules` at import time. Import `probatio`, as core
+integrations do — not `voluptuous`. The alias keeps `import voluptuous` working at
+runtime, but mypy type-checks against the real voluptuous package that some HA
+dependency still installs, and `async_show_form(data_schema=...)` is typed as
+`probatio.Schema`. Unlike `aiozoneinfo`, `probatio` is the validation API HA exposes to
+integrations, so it is fine to import undeclared, just as voluptuous was.
 
 ## Conventions
 
