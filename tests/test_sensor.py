@@ -127,7 +127,9 @@ async def test_entities_are_grouped_under_one_device(hass):
     await hass.async_block_till_done()
 
     device_registry = dr.async_get(hass)
-    device = device_registry.async_get_device(identifiers={(DOMAIN, entry.entry_id)})
+    device = device_registry.async_get_device_by_identifier(
+        (DOMAIN, entry.entry_id), entry.entry_id
+    )
     assert device is not None
     assert device.name == "Som Energia"
     assert device.manufacturer == "Som Energia"
