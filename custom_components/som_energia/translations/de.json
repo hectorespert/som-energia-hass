@@ -1,0 +1,30 @@
+{
+    "config": {
+        "abort": {
+            "single_instance_allowed": "Bereits eingerichtet. Es ist nur eine Konfiguration möglich."
+        },
+        "error": {},
+        "step": {
+            "user": {
+                "data": {}
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "price": {
+                "name": "Strompreis"
+            },
+            "price_generation_kwh": {
+                "name": "Erzeugungspreis pro kWh"
+            },
+            "compensation": {
+                "name": "Vergütung für Überschussstrom"
+            },
+            "period": {
+                "name": "Tarifzeitraum"
+            }
+        }
+    },
+    "title": "Integration für Som Energia"
+}
