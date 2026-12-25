@@ -67,7 +67,7 @@ async def test_pre_existing_unique_id_entry_still_blocks_a_second_one(hass):
     assert entries[0].unique_id == "som_energia_unique"
 
 
-@pytest.mark.parametrize("language", ["en", "es"])
+@pytest.mark.parametrize("language", ["en", "es", "de", "ca"])
 async def test_the_single_instance_abort_is_translated(hass, language):
     # Home Assistant looks the abort reason up in the integration's own
     # translations and shows the bare key when it is missing. single_config_entry
