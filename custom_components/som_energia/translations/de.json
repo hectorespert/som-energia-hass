@@ -16,7 +16,7 @@
                 "name": "Strompreis"
             },
             "price_generation_kwh": {
-                "name": "Erzeugungspreis pro kWh"
+                "name": "Generation-kWh-Preis"
             },
             "compensation": {
                 "name": "Vergütung für Überschussstrom"
