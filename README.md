@@ -16,7 +16,7 @@ Proporciona:
 
 * Sensor con la información del precio de la energía consumida.
 * Sensor con la información del precio de compensación.
-* Sensor con el periodo tarifario actual (punta, llano, valle).
+* Sensor con el periodo tarifario actual: P1 (punta), P2 (llano) y P3 (valle).
 
 ### Instalación
 
@@ -60,9 +60,9 @@ Integration for Home Assistant of Som Energia.
 
 Provides:
 
-* Sensor with the information of Som Energia's energy price.
-* Sensor with the information of the compensation price.
-* Sensor with the current tariff period (peak, flat, valley).
+* Current price of the electricity you consume.
+* Current compensation for the surplus energy you export.
+* Current tariff period: P1 (peak), P2 (mid-peak) and P3 (off-peak).
 
 ### Installation
 
