@@ -1,6 +1,7 @@
 from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import translation
+from homeassistant.loader import async_get_integration
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
@@ -78,3 +79,15 @@ async def test_the_single_instance_abort_is_translated(hass, language):
     )
 
     assert f"component.{DOMAIN}.config.abort.single_instance_allowed" in translations
+
+
+@pytest.mark.parametrize("language", ["en", "es", "de", "ca"])
+async def test_the_title_is_the_brand_name_in_every_language(hass, language):
+    # Som Energia is a brand, so the title is not translated: every language
+    # shows the same name as manifest.json, the device and the config entry.
+    manifest = await async_get_integration(hass, DOMAIN)
+    translations = await translation.async_get_translations(
+        hass, language, "title", [DOMAIN]
+    )
+
+    assert translations[f"component.{DOMAIN}.title"] == manifest.name == "Som Energia"
