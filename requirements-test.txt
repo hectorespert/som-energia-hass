@@ -1,6 +1,12 @@
 pytest
 pytest-cov
 pytest-homeassistant-custom-component>=0.13.375
+# habluetooth 10.0.0 removed habluetooth.util.recover_adapter, which the autouse
+# mock_bluetooth_adapters fixture of pytest-homeassistant-custom-component still patches,
+# so every test errors at setup. Home Assistant reaches it through home-assistant-bluetooth,
+# which only asks for habluetooth>=4.0. Drop this cap once a fixture release patches
+# recover_adapter_with_result instead.
+habluetooth<10
 flake8
 isort
 bandit
