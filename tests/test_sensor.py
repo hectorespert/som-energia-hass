@@ -19,7 +19,7 @@ from custom_components.som_energia.price.prices import current_prices
 SENSORS = [
     "sensor.som_energia_electricity_price",
     "sensor.som_energia_generation_kwh_price",
-    "sensor.som_energia_surplus_compensation",
+    "sensor.som_energia_export_compensation",
     "sensor.som_energia_tariff_period",
 ]
 
@@ -53,10 +53,10 @@ async def test_sensors(hass):
     assert state.attributes["device_class"] == "enum"
     assert state.attributes["options"] == ["P1", "P2", "P3"]
 
-    state = hass.states.get("sensor.som_energia_surplus_compensation")
+    state = hass.states.get("sensor.som_energia_export_compensation")
     assert state
     assert float(state.state) > 0.0
-    assert state.name == "Som Energia Surplus compensation"
+    assert state.name == "Som Energia Export compensation"
     assert state.attributes["unit_of_measurement"] == "€/kWh"
 
     state = hass.states.get("sensor.som_energia_electricity_price")
@@ -229,6 +229,31 @@ async def test_existing_entity_ids_survive_setup_and_reload(hass):
 
     for entity_id in legacy_entity_ids.values():
         assert hass.states.get(entity_id) is not None
+
+
+async def test_renaming_the_compensation_sensor_keeps_its_entity_id(hass):
+    """The English name went from "Surplus compensation" to "Export
+    compensation". An installation that registered the old entity_id keeps it
+    and its automations; only the friendly name follows the new translation."""
+    entry = MockConfigEntry(domain=DOMAIN)
+    entry.add_to_hass(hass)
+
+    registry = er.async_get(hass)
+    registry.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        "som_energia_electricity_compensation",
+        suggested_object_id="som_energia_surplus_compensation",
+        config_entry=entry,
+    )
+
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    state = hass.states.get("sensor.som_energia_surplus_compensation")
+    assert state
+    assert state.name == "Som Energia Export compensation"
+    assert hass.states.get("sensor.som_energia_export_compensation") is None
 
 
 async def _setup_entry(hass) -> MockConfigEntry:
