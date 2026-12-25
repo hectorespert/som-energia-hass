@@ -93,6 +93,33 @@ async def test_sensor_names_are_translated_to_spanish(hass):
     assert state.name == "Som Energia Periodo tarifario"
 
 
+async def test_sensor_names_are_translated_to_catalan(hass):
+    """translation_key resolves through translations/ca.json too."""
+    hass.config.language = "ca"
+
+    entry = MockConfigEntry(domain=DOMAIN)
+    entry.add_to_hass(hass)
+
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    state = hass.states.get("sensor.som_energia_preu_de_l_electricitat")
+    assert state
+    assert state.name == "Som Energia Preu de l'electricitat"
+
+    state = hass.states.get("sensor.som_energia_preu_generation_kwh")
+    assert state
+    assert state.name == "Som Energia Preu Generation kWh"
+
+    state = hass.states.get("sensor.som_energia_compensacio_d_excedents")
+    assert state
+    assert state.name == "Som Energia Compensació d'excedents"
+
+    state = hass.states.get("sensor.som_energia_periode_tarifari")
+    assert state
+    assert state.name == "Som Energia Període tarifari"
+
+
 async def test_icons_come_from_icons_json(hass):
     """Icons live in icons.json, keyed by translation_key like the names. An
     `icon=` left in the entity description would win over the file, and it
