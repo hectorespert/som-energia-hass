@@ -18,7 +18,7 @@
                 "name": "Precio de la electricidad"
             },
             "price_generation_kwh": {
-                "name": "Precio Generación kWh"
+                "name": "Precio Generation kWh"
             },
             "compensation": {
                 "name": "Compensación de excedentes"

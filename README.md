@@ -10,13 +10,14 @@
 
 ## Documentación
 
-Integración para Home Assistant de Som Energia.
+Integración de Som Energia para Home Assistant.
 
 Proporciona:
 
-* Sensor con la información del precio de la energía consumida.
-* Sensor con la información del precio de compensación.
-* Sensor con el periodo tarifario actual: P1 (punta), P2 (llano) y P3 (valle).
+* Precio actual de la electricidad que consumes.
+* Precio Generation kWh, para quien participa en el Generation kWh.
+* Compensación actual por la energía excedentaria que viertes a la red.
+* Periodo tarifario actual: P1 (punta), P2 (llano) y P3 (valle).
 
 ### Instalación
 
@@ -33,7 +34,7 @@ Proporciona:
 
 #### Manual
 
-Descarga el archivo `som_energia.zip` de la [última release](https://github.com/hectorespert/som-energia-hass/releases/latest) y extrae el contenido en el directorio `custom_components` de tu instalación de Home Assistant:
+Descarga el archivo `som_energia.zip` de la [última versión](https://github.com/hectorespert/som-energia-hass/releases/latest) y extrae el contenido en el directorio `custom_components` de tu instalación de Home Assistant:
 
 ```bash
 cd config/custom_components
@@ -56,11 +57,12 @@ Consulta [AGENTS.md](AGENTS.md) para la guía de desarrollo: comandos de tests, 
 
 ## Documentation
 
-Integration for Home Assistant of Som Energia.
+Home Assistant integration for Som Energia.
 
 Provides:
 
 * Current price of the electricity you consume.
+* Generation kWh price, for members of Generation kWh.
 * Current compensation for the surplus energy you export.
 * Current tariff period: P1 (peak), P2 (mid-peak) and P3 (off-peak).
 

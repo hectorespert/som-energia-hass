@@ -80,9 +80,9 @@ async def test_sensor_names_are_translated_to_spanish(hass):
     assert state
     assert state.name == "Som Energia Precio de la electricidad"
 
-    state = hass.states.get("sensor.som_energia_precio_generacion_kwh")
+    state = hass.states.get("sensor.som_energia_precio_generation_kwh")
     assert state
-    assert state.name == "Som Energia Precio Generación kWh"
+    assert state.name == "Som Energia Precio Generation kWh"
 
     state = hass.states.get("sensor.som_energia_compensacion_de_excedentes")
     assert state
@@ -254,6 +254,33 @@ async def test_renaming_the_compensation_sensor_keeps_its_entity_id(hass):
     assert state
     assert state.name == "Som Energia Export compensation"
     assert hass.states.get("sensor.som_energia_export_compensation") is None
+
+
+async def test_renaming_the_generation_kwh_sensor_keeps_its_spanish_entity_id(hass):
+    """The Spanish name went from "Precio Generación kWh" to "Precio
+    Generation kWh", the product's own name. An installation that registered
+    the old entity_id keeps it; only the friendly name follows the new text."""
+    hass.config.language = "es"
+
+    entry = MockConfigEntry(domain=DOMAIN)
+    entry.add_to_hass(hass)
+
+    registry = er.async_get(hass)
+    registry.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        "som_energia_generation_kwh_electricity_price",
+        suggested_object_id="som_energia_precio_generacion_kwh",
+        config_entry=entry,
+    )
+
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    state = hass.states.get("sensor.som_energia_precio_generacion_kwh")
+    assert state
+    assert state.name == "Som Energia Precio Generation kWh"
+    assert hass.states.get("sensor.som_energia_precio_generation_kwh") is None
 
 
 async def _setup_entry(hass) -> MockConfigEntry:
