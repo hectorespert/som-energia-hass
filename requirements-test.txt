@@ -6,7 +6,7 @@ pytest-homeassistant-custom-component>=0.13.375
 # so every test errors at setup. Home Assistant reaches it through home-assistant-bluetooth,
 # which only asks for habluetooth>=4.0. Drop this cap once a fixture release patches
 # recover_adapter_with_result instead.
-habluetooth<10
+habluetooth<11
 flake8
 isort
 bandit
